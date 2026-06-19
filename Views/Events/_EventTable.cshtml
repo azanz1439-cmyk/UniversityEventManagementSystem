@@ -1,0 +1,57 @@
+@model IEnumerable<Event>
+@{
+    var isAdmin = User.IsInRole("Admin");
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info"><i class="bi bi-info-circle"></i> No events found.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Venue</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th class="text-center">Seats</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    var registered = e.Registrations?.Count ?? 0;
+                    <tr>
+                        <td class="fw-semibold">@e.Title</td>
+                        <td><span class="badge bg-info text-dark">@e.Category</span></td>
+                        <td>@e.Venue</td>
+                        <td>@e.EventDate.ToString("dd MMM yyyy")</td>
+                        <td>@e.StartTime.ToString(@"hh\:mm") - @e.EndTime.ToString(@"hh\:mm")</td>
+                        <td class="text-center">@registered / @e.Capacity</td>
+                        <td>
+                            <span class="badge @(e.Status switch {
+                                "Upcoming" => "bg-primary",
+                                "Ongoing" => "bg-success",
+                                "Completed" => "bg-secondary",
+                                _ => "bg-danger" })">@e.Status</span>
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@e.EventId" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                            @if (isAdmin)
+                            {
+                                <a asp-action="Edit" asp-route-id="@e.EventId" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                <a asp-action="Delete" asp-route-id="@e.EventId" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

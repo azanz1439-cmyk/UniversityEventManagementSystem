@@ -1,0 +1,68 @@
+@model IEnumerable<Registration>
+@{
+    ViewData["Title"] = "My Registrations";
+}
+
+<h3 class="mb-3"><i class="bi bi-bookmark-check text-primary"></i> My Registrations</h3>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You have not registered for any events yet.
+        <a asp-controller="Events" asp-action="Index">Browse events</a>.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>Event</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Registered On</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr id="reg-row-@r.EventId">
+                        <td class="fw-semibold">@r.Event?.Title</td>
+                        <td>@r.Event?.Category</td>
+                        <td>@r.Event?.EventDate.ToString("dd MMM yyyy")</td>
+                        <td><span class="badge bg-secondary">@r.Event?.Status</span></td>
+                        <td>@r.RegistrationDate.ToString("dd MMM yyyy HH:mm")</td>
+                        <td class="text-end">
+                            <a asp-controller="Events" asp-action="Details" asp-route-id="@r.EventId" class="btn btn-sm btn-outline-secondary">View</a>
+                            <a asp-controller="Feedback" asp-action="Create" asp-route-id="@r.EventId" class="btn btn-sm btn-outline-success">Feedback</a>
+                            <button class="btn btn-sm btn-outline-danger js-cancel-row" data-event-id="@r.EventId">Cancel</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Cancel from the My Registrations table and remove the row.
+        $(document).on("click", ".js-cancel-row", function () {
+            var eventId = $(this).data("event-id");
+            if (!confirm("Cancel this registration?")) return;
+            $.ajax({
+                url: "/Registrations/Cancel",
+                type: "POST",
+                data: { eventId: eventId, __RequestVerificationToken: getAntiForgeryToken() },
+                success: function (res) {
+                    showToast(res.message, res.success ? "success" : "warning");
+                    if (res.success) $("#reg-row-" + eventId).fadeOut(300, function () { $(this).remove(); });
+                },
+                error: function () { showToast("Failed to cancel.", "danger"); }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,54 @@
+@model IEnumerable<Attendance>
+@{
+    ViewData["Title"] = "Attendance Records";
+    var present = Model.Count(a => a.IsPresent);
+    var total = Model.Count();
+    var pct = total == 0 ? 0 : Math.Round((double)present / total * 100, 1);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="mb-0"><i class="bi bi-list-check text-primary"></i> Attendance Records</h3>
+        <span class="text-muted">@ViewBag.EventTitle</span>
+    </div>
+    <a asp-action="Index" class="btn btn-light"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+<div class="alert alert-secondary">
+    Present: <strong>@present</strong> / @total &nbsp; | &nbsp; Attendance Rate: <strong>@pct%</strong>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No attendance has been marked for this event.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover bg-white align-middle">
+            <thead class="table-light">
+                <tr><th>Student</th><th>Email</th><th>Status</th><th>Marked On</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@a.Student?.Name</td>
+                        <td>@a.Student?.Email</td>
+                        <td>
+                            @if (a.IsPresent)
+                            {
+                                <span class="badge bg-success">Present</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Absent</span>
+                            }
+                        </td>
+                        <td>@a.AttendanceDate.ToString("dd MMM yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

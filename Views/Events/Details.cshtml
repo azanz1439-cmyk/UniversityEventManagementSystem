@@ -1,0 +1,85 @@
+@model Event
+@{
+    ViewData["Title"] = "Event Details";
+    var isStudent = User.IsInRole("Student");
+    var isRegistered = (bool)(ViewBag.IsRegistered ?? false);
+    var regCount = (int)(ViewBag.RegistrationCount ?? 0);
+    var seatsLeft = Model.Capacity - regCount;
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between">
+                    <h3>@Model.Title</h3>
+                    <span class="badge @(Model.Status switch {
+                        "Upcoming" => "bg-primary",
+                        "Ongoing" => "bg-success",
+                        "Completed" => "bg-secondary",
+                        _ => "bg-danger" }) align-self-start">@Model.Status</span>
+                </div>
+                <p class="text-muted">@Model.Category</p>
+                <p>@Model.Description</p>
+                <hr />
+                <div class="row g-3">
+                    <div class="col-sm-6"><i class="bi bi-geo-alt text-primary"></i> <strong>Venue:</strong> @Model.Venue</div>
+                    <div class="col-sm-6"><i class="bi bi-calendar3 text-primary"></i> <strong>Date:</strong> @Model.EventDate.ToString("dd MMM yyyy")</div>
+                    <div class="col-sm-6"><i class="bi bi-clock text-primary"></i> <strong>Time:</strong> @Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm")</div>
+                    <div class="col-sm-6"><i class="bi bi-people text-primary"></i> <strong>Capacity:</strong> @Model.Capacity</div>
+                    <div class="col-sm-6"><i class="bi bi-person-check text-primary"></i> <strong>Registered:</strong> @regCount</div>
+                    <div class="col-sm-6"><i class="bi bi-ticket-perforated text-primary"></i> <strong>Seats left:</strong> <span id="seatsLeft">@seatsLeft</span></div>
+                </div>
+
+                @if (isStudent)
+                {
+                    <div class="mt-4">
+                        @if (isRegistered)
+                        {
+                            <button class="btn btn-outline-danger js-cancel-btn" data-event-id="@Model.EventId">
+                                <i class="bi bi-x-circle me-1"></i>Cancel Registration
+                            </button>
+                            <a asp-controller="Feedback" asp-action="Create" asp-route-id="@Model.EventId" class="btn btn-outline-success">
+                                <i class="bi bi-chat-square-text me-1"></i>Give Feedback
+                            </a>
+                        }
+                        else if (seatsLeft > 0 && Model.Status != "Completed" && Model.Status != "Cancelled")
+                        {
+                            <button class="btn btn-primary js-register-btn" data-event-id="@Model.EventId">
+                                <i class="bi bi-check-circle me-1"></i>Register
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary" disabled>Registration Unavailable</button>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="card shadow-sm">
+                <div class="card-header bg-white fw-semibold">Registered Students (@regCount)</div>
+                <ul class="list-group list-group-flush" style="max-height:350px;overflow:auto;">
+                    @foreach (var r in Model.Registrations)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@r.Student?.Name</span>
+                            <small class="text-muted">@r.RegistrationDate.ToString("dd MMM")</small>
+                        </li>
+                    }
+                    @if (!Model.Registrations.Any())
+                    {
+                        <li class="list-group-item text-muted">No registrations yet.</li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-link mt-3"><i class="bi bi-arrow-left"></i> Back to events</a>

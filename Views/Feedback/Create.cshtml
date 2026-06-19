@@ -1,0 +1,63 @@
+@model Feedback
+@{
+    ViewData["Title"] = "Give Feedback";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="mb-1"><i class="bi bi-chat-square-text text-primary"></i> Give Feedback</h4>
+                <p class="text-muted">@ViewBag.EventTitle</p>
+
+                <form asp-action="Create" method="post">
+                    <input type="hidden" asp-for="EventId" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Rating" class="form-label">Rating (1-5)</label>
+                        <div class="rating-stars fs-3" id="ratingStars">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <i class="bi bi-star text-warning" data-value="@i" style="cursor:pointer"></i>
+                            }
+                        </div>
+                        <input type="hidden" asp-for="Rating" id="ratingValue" />
+                        <span asp-validation-for="Rating" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Comments" class="form-label"></label>
+                        <textarea asp-for="Comments" class="form-control" rows="4" placeholder="Share your experience..."></textarea>
+                        <span asp-validation-for="Comments" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i> Submit Feedback</button>
+                    <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.EventId" class="btn btn-light">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Interactive star rating.
+        $(function () {
+            var $stars = $("#ratingStars i");
+            function paint(val) {
+                $stars.each(function () {
+                    var v = $(this).data("value");
+                    $(this).toggleClass("bi-star-fill", v <= val).toggleClass("bi-star", v > val);
+                });
+            }
+            $stars.on("mouseenter", function () { paint($(this).data("value")); });
+            $("#ratingStars").on("mouseleave", function () { paint($("#ratingValue").val()); });
+            $stars.on("click", function () {
+                $("#ratingValue").val($(this).data("value"));
+                paint($(this).data("value"));
+            });
+        });
+    </script>
+}

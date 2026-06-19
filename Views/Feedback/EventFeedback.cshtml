@@ -1,0 +1,38 @@
+@model IEnumerable<Feedback>
+@{
+    ViewData["Title"] = "Event Feedback";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="mb-0"><i class="bi bi-chat-dots text-primary"></i> Feedback</h3>
+        <span class="text-muted">@ViewBag.EventTitle</span>
+    </div>
+    <a asp-action="Report" class="btn btn-light"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No feedback for this event yet.</div>
+}
+else
+{
+    foreach (var f in Model)
+    {
+        <div class="card shadow-sm mb-2">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <strong>@f.Student?.Name</strong>
+                    <span class="text-warning">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="bi @(i <= f.Rating ? "bi-star-fill" : "bi-star")"></i>
+                        }
+                    </span>
+                </div>
+                <p class="mb-1 mt-2">@(string.IsNullOrWhiteSpace(f.Comments) ? "(No comments)" : f.Comments)</p>
+                <small class="text-muted">@f.SubmittedDate.ToString("dd MMM yyyy HH:mm")</small>
+            </div>
+        </div>
+    }
+}

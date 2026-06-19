@@ -1,0 +1,106 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h3 class="mb-4"><i class="bi bi-speedometer2 text-primary"></i> Admin Dashboard</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card bg-grad-1 p-3">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="stat-value">@Model.TotalEvents</div>
+                    <div>Total Events</div>
+                </div>
+                <i class="bi bi-calendar-event stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card bg-grad-2 p-3">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="stat-value">@Model.TotalStudents</div>
+                    <div>Total Students</div>
+                </div>
+                <i class="bi bi-people stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card bg-grad-3 p-3">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="stat-value">@Model.TotalRegistrations</div>
+                    <div>Registrations</div>
+                </div>
+                <i class="bi bi-bookmark-check stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card bg-grad-4 p-3">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="stat-value">@Model.AttendancePercentage%</div>
+                    <div>Attendance Rate</div>
+                </div>
+                <i class="bi bi-graph-up stat-icon"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Monthly Events (@DateTime.Today.Year)</div>
+            <div class="card-body"><canvas id="monthlyChart" height="120"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Registrations per Event</div>
+            <div class="card-body"><canvas id="registrationChart" height="160"></canvas></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const monthLabels = @Html.Raw(Json.Serialize(Model.MonthLabels));
+        const monthlyCounts = @Html.Raw(Json.Serialize(Model.MonthlyEventCounts));
+        const eventTitles = @Html.Raw(Json.Serialize(Model.EventTitles));
+        const regCounts = @Html.Raw(Json.Serialize(Model.RegistrationCounts));
+
+        new Chart(document.getElementById("monthlyChart"), {
+            type: "bar",
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: "Events",
+                    data: monthlyCounts,
+                    backgroundColor: "#6366f1",
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        new Chart(document.getElementById("registrationChart"), {
+            type: "doughnut",
+            data: {
+                labels: eventTitles,
+                datasets: [{
+                    data: regCounts,
+                    backgroundColor: ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#8b5cf6"]
+                }]
+            },
+            options: { plugins: { legend: { position: "bottom" } } }
+        });
+    </script>
+}
