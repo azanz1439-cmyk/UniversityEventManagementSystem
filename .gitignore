@@ -1,0 +1,25 @@
+## .NET / ASP.NET Core
+bin/
+obj/
+out/
+*.user
+*.suo
+.vs/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+*.dll
+*.pdb
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## App secrets / local config
+appsettings.*.local.json
+*.local.json
+
+## OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+@model IEnumerable<Event>
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<h3 class="mb-3"><i class="bi bi-clipboard-check text-primary"></i> Attendance Management</h3>
+<p class="text-muted">Select an event to mark or view attendance.</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@e.Title</td>
+                    <td>@e.EventDate.ToString("dd MMM yyyy")</td>
+                    <td>@e.Venue</td>
+                    <td><span class="badge bg-secondary">@e.Status</span></td>
+                    <td class="text-end">
+                        <a asp-action="Mark" asp-route-id="@e.EventId" class="btn btn-sm btn-primary"><i class="bi bi-check2-square"></i> Mark</a>
+                        <a asp-action="Records" asp-route-id="@e.EventId" class="btn btn-sm btn-outline-secondary"><i class="bi bi-list-check"></i> Records</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

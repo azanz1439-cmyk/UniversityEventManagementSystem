@@ -1,0 +1,20 @@
+@model Event
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<h3 class="mb-3"><i class="bi bi-plus-circle text-primary"></i> Create Event</h3>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form asp-action="Create" method="post">
+            <partial name="_EventForm" model="Model" />
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Save Event</button>
+            <a asp-action="Index" class="btn btn-light">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

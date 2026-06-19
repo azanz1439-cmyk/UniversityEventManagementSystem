@@ -1,0 +1,22 @@
+@model Event
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<h3 class="mb-3"><i class="bi bi-pencil-square text-primary"></i> Edit Event</h3>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form asp-action="Edit" asp-route-id="@Model.EventId" method="post">
+            <input type="hidden" asp-for="EventId" />
+            <input type="hidden" asp-for="CreatedBy" />
+            <partial name="_EventForm" model="Model" />
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Update Event</button>
+            <a asp-action="Index" class="btn btn-light">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

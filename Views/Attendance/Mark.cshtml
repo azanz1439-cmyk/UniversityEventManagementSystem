@@ -1,0 +1,72 @@
+@model MarkAttendanceViewModel
+@{
+    ViewData["Title"] = "Mark Attendance";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="mb-0"><i class="bi bi-check2-square text-primary"></i> Mark Attendance</h3>
+        <span class="text-muted">@Model.EventTitle — @Model.EventDate.ToString("dd MMM yyyy")</span>
+    </div>
+    <a asp-action="Index" class="btn btn-light"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+@if (!Model.Students.Any())
+{
+    <div class="alert alert-info">No students are registered for this event yet.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <p class="text-muted small">Toggle the switch to mark a student present. Changes save automatically (AJAX).</p>
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th class="text-center">Present</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ var i = 1; }
+                    @foreach (var s in Model.Students)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td class="fw-semibold">@s.StudentName</td>
+                            <td>@s.StudentEmail</td>
+                            <td class="text-center">
+                                <div class="form-check form-switch d-inline-block">
+                                    <input class="form-check-input js-attendance-toggle" type="checkbox"
+                                           data-event-id="@Model.EventId" data-student-id="@s.StudentId"
+                                           @(s.IsPresent ? "checked" : "") />
+                                </div>
+                            </td>
+                            <td id="status-@s.StudentId">
+                                @if (s.AttendanceId != null)
+                                {
+                                    @if (s.IsPresent)
+                                    {
+                                        <span class="badge bg-success">Present</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Absent</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="badge bg-light text-dark">Not marked</span>
+                                }
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

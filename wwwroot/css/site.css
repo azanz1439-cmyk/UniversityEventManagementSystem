@@ -1,0 +1,97 @@
+:root {
+    --brand: #4338ca;
+    --brand-dark: #312e81;
+    --brand-light: #eef2ff;
+}
+
+html, body {
+    min-height: 100%;
+    background-color: #f5f6fa;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.app-navbar {
+    background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+}
+
+/* Sidebar */
+.app-sidebar {
+    width: 240px;
+    min-height: calc(100vh - 56px);
+    background-color: #fff;
+    border-right: 1px solid #e5e7eb;
+}
+
+.app-sidebar .nav-link {
+    color: #374151;
+    border-radius: .5rem;
+    font-weight: 500;
+}
+
+.app-sidebar .nav-link:hover,
+.app-sidebar .nav-link.active {
+    background-color: var(--brand-light);
+    color: var(--brand);
+}
+
+.app-main {
+    min-height: calc(100vh - 56px);
+}
+
+.app-footer {
+    background-color: #fff;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Dashboard cards */
+.stat-card {
+    border: none;
+    border-radius: 1rem;
+    color: #fff;
+    overflow: hidden;
+}
+
+.stat-card .stat-icon {
+    font-size: 2.4rem;
+    opacity: .35;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.bg-grad-1 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+.bg-grad-2 { background: linear-gradient(135deg, #10b981, #047857); }
+.bg-grad-3 { background: linear-gradient(135deg, #f59e0b, #b45309); }
+.bg-grad-4 { background: linear-gradient(135deg, #ec4899, #be185d); }
+
+.card {
+    border-radius: .75rem;
+}
+
+.event-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.1);
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+    color: #fff;
+    border-radius: 1rem;
+}
+
+@media (max-width: 768px) {
+    .app-sidebar { width: 100%; min-height: auto; }
+    .d-flex { flex-direction: column; }
+}
