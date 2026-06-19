@@ -12,9 +12,8 @@ out/
 *.dll
 *.pdb
 
-## Rider / VS Code
+## Rider
 .idea/
-.vscode/
 
 ## App secrets / local config
 appsettings.*.local.json
